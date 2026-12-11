@@ -15,5 +15,5 @@ jobs:
       - run: gradle :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: GPS_Tracker_v1-development
+          name: GPS_Tracker_v2-development
           path: app/build/outputs/apk/debug/*.apk
