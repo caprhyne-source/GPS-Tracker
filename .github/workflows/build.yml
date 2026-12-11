@@ -13,7 +13,11 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle :app:assembleDebug
+      - run: |
+          mkdir -p delivery
+          cp app/build/outputs/apk/debug/*.apk delivery/GPS_Tracker_v2.apk
+          git archive --format=zip --output=delivery/GPS_Tracker_v2.zip HEAD
       - uses: actions/upload-artifact@v4
         with:
           name: GPS_Tracker_v2-development
-          path: app/build/outputs/apk/debug/*.apk
+          path: delivery/
